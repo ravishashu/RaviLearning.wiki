@@ -39,5 +39,5 @@ If you need to cache more information than is physically possible in memory, you
 Think of a cache as a snapshot of the original data at a point in the past. If this data is not static, it is likely that different application instances hold different versions of the data in their caches. Therefore, the same query performed by these instances can return different results. 
 
 
-![](Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.004.jpeg)
+![img](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.004.jpeg)
 
