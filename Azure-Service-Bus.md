@@ -294,3 +294,77 @@ class Program
 
 By following these steps, you can receive messages from an Azure Service Bus queue using C#.
 
+
+**Service Bus Queues** 
+
+Queues represent a persistent sequenced buffer into which **one or more senders** / **producer** send messages to **one or more receivers / consumer.** They are based on the first in first out (FIFO) model. They provide various methods to indicate for example time visibility of messages on the queue and the ability of messages to reappear on the queue, duplicate detection, deferred messaging etc. 
+
+![](Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.022.jpeg)
+
+***Load Balancing***: If the load in queue increases, more worker process can be added to read messages from queue. Each message will be processed by **only one** of the consumer. Consumer computer may differ in processing power, as they will pull messages from queue depending on their own capability/processing power, this pattern is often termed as “**competing consumer**” pattern. 
+
+Azure supports two types of queue mechanisms: **Storage queues and Service Bus queues**.  This table provides a summary. 
+
+|**Comparison Criteria** |**Storage Queues** |**Service Bus Queues** |
+| - | - | - |
+|Ordering (FIFO) guarantee |No |Yes (Sessions) |
+|Delivery guarantee |At-Least-Once |At-Least-Once (PeekLock) At-Most-Once (ReceiveAndDelete) |
+|Batch receive |Yes |Yes |
+|Batch send |No |Yes |
+|Scheduled delivery |Yes |Yes |
+|Max TTL |7 days |1,06,75,199 days |
+|Automatic dead lettering |No |Yes |
+|Message auto-forwarding |No |Yes |
+|Message groups |No |Yes |
+|Duplicate detection |No |Yes |
+|Transaction |No |Yes |
+|Max Size of Message |64 KB |256 KB (Standard Pricing) 1024 KB (Premium Pricing) |
+|Queue Size  |500TB |80 GB (Premium Pricing)  5GB (Standard Pricing), |
+
+**Walkthrough: ![](Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.023.png)**
+
+1. Create Service Bus namespace: 
+1. Topics/subscriptions are not supported in the **Basic pricing** tier. 
+1. The **Premium pricing tier** provides resource isolation at the CPU and memory level so that each workload runs in isolation. This resource container is called a messaging unit.  
+
+
+
+|**Premium** |**Standard** |
+| - | - |
+|High throughput |Variable throughput |
+|Predictable performance |Variable latency |
+|Fixed pricing |Pay as you go variable pricing |
+|Ability to scale workload up and down |N/A |
+|Message size up to 1 MB. |Message size up to 256 KB |
+
+
+
+2. Azure Portal à Service Bus à Select Namespace à Queue Tab à Create a New Queue à Quick Create 
+2. Queue Name = DemoQueueà. . . à OK 
+- **Message time to live**. Determines how long a message will stay in the queue before it expires and is removed or dead lettered. This default will be used for all messages in the queue which do not specify a time to live for themselves. 
+- **Lock duration**. Sets the amount of time a message is locked from other receivers. After its lock expires, a message is pulled by one receiver before being available to be pulled by other receivers. The default is 30 seconds, with a maximum of 5 minutes. ![](Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.024.png)
+- **Enable duplicate detection**. Configures your queue to keep a history of all messages sent to the queue during a configurable amount of time. During that interval, your queue will not accept any duplicate messages. 
+- **Enable dead lettering**. Enables holding messages that cannot be successfully delivered to any receiver. The messages are held in a separate queue after they expire. You can inspect this queue. 
+- **Enable sessions**. Allows ordered handling of unbound sequences of related messages. This guarantees first-in-first-out delivery of messages. 
+- **Enable Partitions**. Partitions a queue across multiple message brokers and message stores. Partitioning means that the overall throughput of a partitioned entity is no longer limited by the performance of a single message broker or messaging store. In addition, a temporary outage of a messaging store does not render a partitioned queue or topic unavailable. 
+
+**Dead Letter Queue Messages** 
+
+- Messages that expire before being received are called as Dead Letter Messages.  
+- Expiring a message can be useful in scenarios where the message has no meaning after certain period of time. For example Weather forecasting website may not be interested in updating yesterday’s weather forecast. 
+- Setting expiration on  messages that are not relevant to consumer will reduce the  size of queue and will prevent  the  application  with  additional  burdon  of  receiving  and  discarding  those  messages.  Thus  overall improving the performance of the system. 
+- While creating a queue it is possible to specify **default message time to live**, also we can specify that the expired messages will be dead-lettered instead of getting ignored.** 
+
+**Get Message Counters:** 
+
+![](Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.025.png)
+
+|**Counter** |**Description** |
+| - | - |
+|ActiveMessageCount |Number of messages in the queue or subscription that are in the active state and ready for delivery. |
+|ScheduledMessageCount |Number of messages in the scheduled state. |
+|DeadLetterMessageCount |Number of messages in the dead-letter queue. |
+|TransferMessageCount |Number of messages pending transfer into another queue or topic. |
+|TransferDeadLetterMessageCount |Number of messages that failed to transfer into another queue or topic and have been moved into the transfer dead- letter queue. |
+
+
