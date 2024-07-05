@@ -147,6 +147,153 @@ class Program
 
 By following these steps, you can create a queue in Azure Service Bus and send messages to it using C#.
 
+To receive messages from an Azure Service Bus queue using C#, you'll need to use the Azure Service Bus SDK for .NET. Here's a step-by-step guide on how to do this:
+
+### Step 1: Ensure You Have the SDK Installed
+
+If you haven't already installed the Azure Service Bus SDK for .NET, you can install it via the NuGet Package Manager:
+
+```sh
+dotnet add package Azure.Messaging.ServiceBus
+```
+
+### Step 2: Write the Code to Receive Messages
+
+Below is a sample C# code to receive messages from the Service Bus queue:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Azure.Messaging.ServiceBus;
+
+class Program
+{
+    // Connection string to your Service Bus namespace
+    const string connectionString = "your_service_bus_connection_string";
+    // Name of your Service Bus queue
+    const string queueName = "your_queue_name";
+
+    static async Task Main(string[] args)
+    {
+        // Create a Service Bus client
+        await using var client = new ServiceBusClient(connectionString);
+
+        // Create a processor that we can use to process the messages
+        ServiceBusProcessor processor = client.CreateProcessor(queueName, new ServiceBusProcessorOptions());
+
+        // Add handler to process messages
+        processor.ProcessMessageAsync += MessageHandler;
+
+        // Add handler to process any errors
+        processor.ProcessErrorAsync += ErrorHandler;
+
+        // Start processing
+        await processor.StartProcessingAsync();
+
+        Console.WriteLine("Press any key to end the processing");
+        Console.ReadKey();
+
+        // Stop processing
+        await processor.StopProcessingAsync();
+        await processor.DisposeAsync();
+        await client.DisposeAsync();
+    }
+
+    // Handle received messages
+    static async Task MessageHandler(ProcessMessageEventArgs args)
+    {
+        string body = args.Message.Body.ToString();
+        Console.WriteLine($"Received: {body}");
+
+        // Complete the message. Messages are removed from the queue only if they are completed.
+        await args.CompleteMessageAsync(args.Message);
+    }
+
+    // Handle any errors when receiving messages
+    static Task ErrorHandler(ProcessErrorEventArgs args)
+    {
+        Console.WriteLine(args.Exception.ToString());
+        return Task.CompletedTask;
+    }
+}
+```
+
+### Detailed Explanation:
+
+1. **Install the Azure Service Bus SDK**:
+   ```sh
+   dotnet add package Azure.Messaging.ServiceBus
+   ```
+
+2. **Import the Required Namespace**:
+   ```csharp
+   using Azure.Messaging.ServiceBus;
+   ```
+
+3. **Define Connection String and Queue Name**:
+   Replace `"your_service_bus_connection_string"` and `"your_queue_name"` with your actual Service Bus connection string and queue name.
+
+4. **Create a Service Bus Client**:
+   ```csharp
+   await using var client = new ServiceBusClient(connectionString);
+   ```
+
+5. **Create a Processor for the Queue**:
+   ```csharp
+   ServiceBusProcessor processor = client.CreateProcessor(queueName, new ServiceBusProcessorOptions());
+   ```
+
+6. **Add Handlers for Message Processing and Error Handling**:
+   ```csharp
+   processor.ProcessMessageAsync += MessageHandler;
+   processor.ProcessErrorAsync += ErrorHandler;
+   ```
+
+7. **Start Processing**:
+   ```csharp
+   await processor.StartProcessingAsync();
+   ```
+
+8. **Wait for Messages**:
+   The `Console.ReadKey()` line is used to keep the application running to receive messages. You can press any key to stop processing.
+
+9. **Stop Processing and Dispose of Resources**:
+   ```csharp
+   await processor.StopProcessingAsync();
+   await processor.DisposeAsync();
+   await client.DisposeAsync();
+   ```
+
+10. **Message Handler**:
+    The `MessageHandler` method processes incoming messages. It reads the message body and completes the message to remove it from the queue.
+    ```csharp
+    static async Task MessageHandler(ProcessMessageEventArgs args)
+    {
+        string body = args.Message.Body.ToString();
+        Console.WriteLine($"Received: {body}");
+
+        // Complete the message. Messages are removed from the queue only if they are completed.
+        await args.CompleteMessageAsync(args.Message);
+    }
+    ```
+
+11. **Error Handler**:
+    The `ErrorHandler` method handles any errors that occur during message processing.
+    ```csharp
+    static Task ErrorHandler(ProcessErrorEventArgs args)
+    {
+        Console.WriteLine(args.Exception.ToString());
+        return Task.CompletedTask;
+    }
+    ```
+
+### Additional Resources:
+
+- [Azure Service Bus Documentation](https://docs.microsoft.com/en-us/azure/service-bus-messaging/)
+- [Azure Service Bus .NET SDK Documentation](https://docs.microsoft.com/en-us/dotnet/api/overview/azure/messaging.servicebus-readme?view=azure-dotnet)
+
+By following these steps, you can receive messages from an Azure Service Bus queue using C#.
+
 **Relayed Messaging** 
 
 Suppose your applications need to both send and receive messages, or perhaps you want a direct link between them and you don't need a broker to store messages. To address scenarios such as this, Service Bus provides relays. 
