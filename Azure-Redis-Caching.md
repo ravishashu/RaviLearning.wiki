@@ -66,7 +66,7 @@ There are two main disadvantages of the shared caching approach:
 - Appending to a string.  
 - Incrementing or decrementing a value.  
 - Adding to a list.  
-- Computing results or intersections and unions.  ![](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.007.png)
+- Computing results or intersections and unions.  
 - Working with sorted sets.  
 
 **Azure Redis Cache is available in the following tiers:** 
