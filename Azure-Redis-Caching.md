@@ -94,9 +94,8 @@ Click on New à Click on Database à Click on RedisCache  à Provide DNS Name à
 
 **New-AzureRedisCache** –ResourceGroupName myGroup –Name myCache –Location “West US” 
 
-**Developing Redis Cache Client ![](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.008.png)**
 
-.NET applications can use the **StackExchange.Redis** cache client, which can be configured in Visual Studio using a NuGet package that simplifies the configuration of cache client applications. 
+
 
 
 path
