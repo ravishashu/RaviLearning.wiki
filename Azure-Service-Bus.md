@@ -30,7 +30,122 @@
 - When you create a queue, topic, or relay, you give it a name. The instance name is then combined the name of your namespace to create a **unique identifier** for the object. Applications can provide this name to Service Bus, and then use that queue, topic, or relay to communicate with one another. 
 - Service Bus namespaces can also contain **management credentials**, or shared keys, that your client applications can use to connect to Service Bus.** 
 
-![](Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.004.png)
+To create a queue in Azure Service Bus and send a message using C#, follow these steps:
+
+### Step 1: Create a Service Bus Namespace
+
+1. Go to the [Azure portal](https://portal.azure.com/).
+2. Select **Create a resource**.
+3. Search for **Service Bus** and select **Service Bus**.
+4. Click **Create**.
+5. Fill in the required fields:
+   - **Subscription**: Choose your Azure subscription.
+   - **Resource group**: Create a new resource group or select an existing one.
+   - **Namespace Name**: Enter a unique name for the namespace.
+   - **Location**: Select a location.
+   - **Pricing tier**: Choose a pricing tier.
+
+6. Click **Review + create** and then **Create**.
+
+### Step 2: Create a Queue in the Service Bus Namespace
+
+1. In the Azure portal, navigate to your Service Bus namespace.
+2. In the left-hand menu, select **Queues**.
+3. Click **+ Queue**.
+4. Fill in the required fields:
+   - **Name**: Enter a name for the queue.
+   - Adjust any additional settings as needed (like Max Size, Message Time to Live, etc.).
+5. Click **Create**.
+
+### Step 3: Send a Message to the Queue Using C#
+
+First, ensure you have the Azure Service Bus SDK for .NET installed. You can install it via NuGet Package Manager:
+
+```sh
+dotnet add package Azure.Messaging.ServiceBus
+```
+
+Then, you can use the following C# code to send a message:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Azure.Messaging.ServiceBus;
+
+class Program
+{
+    // Connection string to your Service Bus namespace
+    const string connectionString = "your_service_bus_connection_string";
+    // Name of your Service Bus queue
+    const string queueName = "your_queue_name";
+
+    static async Task Main(string[] args)
+    {
+        // Create a Service Bus client
+        await using var client = new ServiceBusClient(connectionString);
+
+        // Create a sender for the queue
+        ServiceBusSender sender = client.CreateSender(queueName);
+
+        // Create a message to send
+        ServiceBusMessage message = new ServiceBusMessage("Hello, Service Bus!");
+
+        // Send the message
+        await sender.SendMessageAsync(message);
+        Console.WriteLine("Message sent.");
+
+        // Close the sender
+        await sender.DisposeAsync();
+        // Close the client
+        await client.DisposeAsync();
+    }
+}
+```
+
+### Detailed Explanation:
+
+1. **Install the Azure Service Bus SDK**:
+   ```sh
+   dotnet add package Azure.Messaging.ServiceBus
+   ```
+
+2. **Import the Required Namespace**:
+   ```csharp
+   using Azure.Messaging.ServiceBus;
+   ```
+
+3. **Define Connection String and Queue Name**:
+   Replace `"your_service_bus_connection_string"` and `"your_queue_name"` with your actual Service Bus connection string and queue name.
+
+4. **Create a Service Bus Client**:
+   ```csharp
+   await using var client = new ServiceBusClient(connectionString);
+   ```
+
+5. **Create a Sender for the Queue**:
+   ```csharp
+   ServiceBusSender sender = client.CreateSender(queueName);
+   ```
+
+6. **Create and Send a Message**:
+   ```csharp
+   ServiceBusMessage message = new ServiceBusMessage("Hello, Service Bus!");
+   await sender.SendMessageAsync(message);
+   Console.WriteLine("Message sent.");
+   ```
+
+7. **Dispose of the Sender and Client**:
+   ```csharp
+   await sender.DisposeAsync();
+   await client.DisposeAsync();
+   ```
+
+### Additional Resources:
+
+- [Azure Service Bus Documentation](https://docs.microsoft.com/en-us/azure/service-bus-messaging/)
+- [Azure Service Bus .NET SDK Documentation](https://docs.microsoft.com/en-us/dotnet/api/overview/azure/messaging.servicebus-readme?view=azure-dotnet)
+
+By following these steps, you can create a queue in Azure Service Bus and send messages to it using C#.
 
 **Relayed Messaging** 
 
