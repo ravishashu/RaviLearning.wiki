@@ -41,7 +41,7 @@ Think of a cache as a snapshot of the original data at a point in the past. If t
 
 ![img](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.004.jpeg)
 
-![](Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.004.jpeg)
+![](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.004.jpeg)
 
 **Shared caching:** Using a shared cache can help alleviate concerns that data might differ in each cache, which can occur with in-memory caching. Shared caching ensures that different application instances see the same view of cached data. It does this by locating the cache in a separate location, typically hosted as part of a separate service. 
 
@@ -66,7 +66,7 @@ There are two main disadvantages of the shared caching approach:
 - Appending to a string.  
 - Incrementing or decrementing a value.  
 - Adding to a list.  
-- Computing results or intersections and unions.  ![](Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.007.png)
+- Computing results or intersections and unions.  ![](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.007.png)
 - Working with sorted sets.  
 
 **Azure Redis Cache is available in the following tiers:** 
@@ -84,3 +84,20 @@ There are two main disadvantages of the shared caching approach:
 - Highest speed network 
 - More size support 
 
+**Creating Redis Cache** 
+
+**To Create Redis Cache from portal follow below steps:** 
+
+Click on New à Click on Database à Click on RedisCache  à Provide DNS Name à Click **Create** 
+
+**Using PowerShell:** 
+
+**New-AzureRedisCache** –ResourceGroupName myGroup –Name myCache –Location “West US” 
+
+**Developing Redis Cache Client ![](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.ba7e5da4-fa25-46af-8794-33fef531aca4.008.png)**
+
+.NET applications can use the **StackExchange.Redis** cache client, which can be configured in Visual Studio using a NuGet package that simplifies the configuration of cache client applications. 
+
+
+path
+git RedisCacheClient/RedisCacheClient/RedisCacheClient
