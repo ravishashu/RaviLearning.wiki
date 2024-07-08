@@ -367,4 +367,199 @@ Azure supports two types of queue mechanisms: **Storage queues and Service Bus q
 |TransferMessageCount |Number of messages pending transfer into another queue or topic. |
 |TransferDeadLetterMessageCount |Number of messages that failed to transfer into another queue or topic and have been moved into the transfer dead- letter queue. |
 
+Azure Service Bus sessions enable you to group and process messages in a FIFO (First In, First Out) order. This is particularly useful for workflows where message order is crucial. Here's an example of how to send and receive session messages using C#.
+
+### Step 1: Ensure You Have the SDK Installed
+
+If you haven't already installed the Azure Service Bus SDK for .NET, you can install it via the NuGet Package Manager:
+
+```sh
+dotnet add package Azure.Messaging.ServiceBus
+```
+
+### Step 2: Send Session Messages
+
+Here's an example of how to send messages to a session-enabled queue:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Azure.Messaging.ServiceBus;
+
+class Program
+{
+    // Connection string to your Service Bus namespace
+    const string connectionString = "your_service_bus_connection_string";
+    // Name of your Service Bus queue
+    const string queueName = "your_queue_name";
+
+    static async Task Main(string[] args)
+    {
+        // Create a Service Bus client
+        await using var client = new ServiceBusClient(connectionString);
+
+        // Create a sender for the queue
+        ServiceBusSender sender = client.CreateSender(queueName);
+
+        // Define the session ID
+        string sessionId = "my-session";
+
+        // Create messages with the session ID
+        ServiceBusMessage[] messages = new ServiceBusMessage[]
+        {
+            new ServiceBusMessage("First message") { SessionId = sessionId },
+            new ServiceBusMessage("Second message") { SessionId = sessionId }
+        };
+
+        // Send the messages
+        await sender.SendMessagesAsync(messages);
+        Console.WriteLine("Messages sent.");
+
+        // Close the sender
+        await sender.DisposeAsync();
+        // Close the client
+        await client.DisposeAsync();
+    }
+}
+```
+
+### Step 3: Receive Session Messages
+
+Here's an example of how to receive messages from a session-enabled queue:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Azure.Messaging.ServiceBus;
+
+class Program
+{
+    // Connection string to your Service Bus namespace
+    const string connectionString = "your_service_bus_connection_string";
+    // Name of your Service Bus queue
+    const string queueName = "your_queue_name";
+
+    static async Task Main(string[] args)
+    {
+        // Create a Service Bus client
+        await using var client = new ServiceBusClient(connectionString);
+
+        // Create a session processor for the queue
+        ServiceBusSessionProcessor processor = client.CreateSessionProcessor(queueName, new ServiceBusSessionProcessorOptions());
+
+        // Add handler to process messages
+        processor.ProcessMessageAsync += MessageHandler;
+
+        // Add handler to process any errors
+        processor.ProcessErrorAsync += ErrorHandler;
+
+        // Start processing
+        await processor.StartProcessingAsync();
+
+        Console.WriteLine("Press any key to end the processing");
+        Console.ReadKey();
+
+        // Stop processing
+        await processor.StopProcessingAsync();
+        await processor.DisposeAsync();
+        await client.DisposeAsync();
+    }
+
+    // Handle received messages
+    static async Task MessageHandler(ProcessSessionMessageEventArgs args)
+    {
+        string body = args.Message.Body.ToString();
+        Console.WriteLine($"Received from session {args.Message.SessionId}: {body}");
+
+        // Complete the message. Messages are removed from the queue only if they are completed.
+        await args.CompleteMessageAsync(args.Message);
+    }
+
+    // Handle any errors when receiving messages
+    static Task ErrorHandler(ProcessErrorEventArgs args)
+    {
+        Console.WriteLine(args.Exception.ToString());
+        return Task.CompletedTask;
+    }
+}
+```
+
+### Detailed Explanation:
+
+1. **Install the Azure Service Bus SDK**:
+   ```sh
+   dotnet add package Azure.Messaging.ServiceBus
+   ```
+
+2. **Send Session Messages**:
+   - **Define Connection String and Queue Name**:
+     Replace `"your_service_bus_connection_string"` and `"your_queue_name"` with your actual Service Bus connection string and queue name.
+   - **Create a Service Bus Client**:
+     ```csharp
+     await using var client = new ServiceBusClient(connectionString);
+     ```
+   - **Create a Sender**:
+     ```csharp
+     ServiceBusSender sender = client.CreateSender(queueName);
+     ```
+   - **Define Session ID**:
+     ```csharp
+     string sessionId = "my-session";
+     ```
+   - **Create Messages with Session ID**:
+     ```csharp
+     ServiceBusMessage[] messages = new ServiceBusMessage[]
+     {
+         new ServiceBusMessage("First message") { SessionId = sessionId },
+         new ServiceBusMessage("Second message") { SessionId = sessionId }
+     };
+     ```
+   - **Send Messages**:
+     ```csharp
+     await sender.SendMessagesAsync(messages);
+     Console.WriteLine("Messages sent.");
+     ```
+
+3. **Receive Session Messages**:
+   - **Create a Session Processor**:
+     ```csharp
+     ServiceBusSessionProcessor processor = client.CreateSessionProcessor(queueName, new ServiceBusSessionProcessorOptions());
+     ```
+   - **Add Message and Error Handlers**:
+     ```csharp
+     processor.ProcessMessageAsync += MessageHandler;
+     processor.ProcessErrorAsync += ErrorHandler;
+     ```
+   - **Start Processing**:
+     ```csharp
+     await processor.StartProcessingAsync();
+     ```
+   - **Message Handler**:
+     The `MessageHandler` method processes incoming messages and completes them.
+     ```csharp
+     static async Task MessageHandler(ProcessSessionMessageEventArgs args)
+     {
+         string body = args.Message.Body.ToString();
+         Console.WriteLine($"Received from session {args.Message.SessionId}: {body}");
+
+         await args.CompleteMessageAsync(args.Message);
+     }
+     ```
+   - **Error Handler**:
+     The `ErrorHandler` method handles any errors that occur during message processing.
+     ```csharp
+     static Task ErrorHandler(ProcessErrorEventArgs args)
+     {
+         Console.WriteLine(args.Exception.ToString());
+         return Task.CompletedTask;
+     }
+     ```
+
+### Additional Resources:
+
+- [Azure Service Bus Documentation](https://docs.microsoft.com/en-us/azure/service-bus-messaging/)
+- [Azure Service Bus .NET SDK Documentation](https://docs.microsoft.com/en-us/dotnet/api/overview/azure/messaging.servicebus-readme?view=azure-dotnet)
+
+By following these steps, you can send and receive session messages in an Azure Service Bus queue using C#.
+
 
