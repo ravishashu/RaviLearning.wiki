@@ -26,7 +26,7 @@ For message to be handled by multiple applications, create a separate subbsciber
 **About Filters: [https://docs.microsoft.com/en-us/azure/service-bus-messaging/topic-filters ](https://docs.microsoft.com/en-us/azure/service-bus-messaging/topic-filters)** 
 
 **Publisher Console Application: (.NET Core Console Application)** using System; 
-
+```csharp
 using System.Threading.Tasks; 
 
 using Azure.Messaging.ServiceBus; 
@@ -88,8 +88,10 @@ class ProgramToSentInTopic
 `    `} 
 
 } 
-
-**All Author Subscriber Console Application (.NET Core)** using System; 
+```
+**All Author Subscriber Console Application (.NET Core)** 
+```csharp
+using System; 
 
 using System.Threading.Tasks; 
 
@@ -172,7 +174,7 @@ class Program
 `    `} 
 
 } 
-
+```
 **AuthorSandeep** Subscription (Author = Sandeep) ![](Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.037.png)
 
 ![](Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.038.jpeg)
@@ -186,9 +188,9 @@ Service Bus sessions enable joint and ordered handling of unbounded sequences of
 **To send messages in a session. message.SessionId = "abcd";** 
 
 **To Receive Messages:**  
-
-using System; ![](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.040.png)
-
+![](https://github.com/ravishashu/Domain-Driven-Design/blob/master/Images/Aspose.Words.c2595aa5-fc84-41ac-8cb0-9ae3a6ffaafa.040.png)
+```csharp
+using System; 
 using System.Threading.Tasks; using Azure.Messaging.ServiceBus; 
 
 class Program ![ref1]
@@ -254,7 +256,7 @@ Console.WriteLine("\nStopping the receiver..."); await processor.StopProcessingA
 `    `} 
 
 } 
-
+```
 **Transactions in Brokered Messaging** 
 
 Transaction support in Service Bus Brokered Messaging allows message operations to be performed within a transactional scope; however there are some limitations around what operations can be performed within the transaction. 
