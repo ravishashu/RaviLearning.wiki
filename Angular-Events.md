@@ -1,3 +1,4 @@
+I have create a function ButtonClick()
 ```TS
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
@@ -19,4 +20,9 @@ export class AppComponent {
   }
 }
 ```
-`<button (click)="ButtonClick()" >click</button>`
+ (click)="ButtonClick()" will bind the click event to function ButtonClick()
+```HTML
+<button (click)="ButtonClick()" >click</button>
+```
+
+(click)="ButtonClick()" is call event binding
