@@ -1,4 +1,5 @@
-`import { Component } from '@angular/core';
+`
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DemoComponent } from './demo/demo.component';
 
@@ -16,6 +17,7 @@ export class AppComponent {
   {
     alert("Button Click");
   }
-}`
+}
+`
 
 `<button (click)="ButtonClick()" >click</button>`
