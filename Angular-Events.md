@@ -26,3 +26,7 @@ export class AppComponent {
 ```
 
 (click)="ButtonClick()" is call event binding
+
+(dblclick) is Mouse double click
+(mouseleave) is Mouse leave
+(mouseover) is Mouse Over
