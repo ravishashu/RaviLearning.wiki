@@ -37,8 +37,8 @@ export class AppComponent {
 <input (keydown)="Down()" (keypress)="Press()" (keyup)="Up()"/>`
 ```
 
-```
-`Down() {
+```TS
+Down() {
     
     console.log("Down");
   }
