@@ -54,4 +54,17 @@ Down() {
     console.log("press")
   }
 ```
-
+HTML
+# $event
+Calling the function
+```HTML
+<input type="text"  (keyup)= "onEvent($event)"/>
+```
+TS
+``` TS
+onEvent(e:any) {
+ 
+console.log(e);
+console.log(e.target.value);
+}
+```
