@@ -30,3 +30,23 @@ export class AppComponent {
 (dblclick) is Mouse double click
 (mouseleave) is Mouse leave
 (mouseover) is Mouse Over
+
+## Key Board Events
+Html
+`<input (keydown)="Down()" (keypress)="Press()" (keyup)="Up()"/>`
+
+TS
+`Down() {
+    
+    console.log("Down");
+  }
+  
+  Up() {
+   console.log("up")
+
+  }
+  
+  Press()
+  {
+    console.log("press")
+  }`
