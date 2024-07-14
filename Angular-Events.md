@@ -32,10 +32,12 @@ export class AppComponent {
 (mouseover) is Mouse Over
 
 ## Key Board Events
-Html
-`<input (keydown)="Down()" (keypress)="Press()" (keyup)="Up()"/>`
 
-TS
+```HTML
+<input (keydown)="Down()" (keypress)="Press()" (keyup)="Up()"/>`
+```
+
+```
 `Down() {
     
     console.log("Down");
@@ -49,4 +51,5 @@ TS
   Press()
   {
     console.log("press")
-  }`
+  }
+```
