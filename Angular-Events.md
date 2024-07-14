@@ -33,10 +33,11 @@ export class AppComponent {
 
 ## Key Board Events
 
+Calling the function
 ```HTML
 <input (keydown)="Down()" (keypress)="Press()" (keyup)="Up()"/>`
 ```
-
+TS Functions
 ```TS
 Down() {
     
