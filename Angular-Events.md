@@ -70,3 +70,35 @@ console.log(e.target.value);
 ```
 
 `(keydown.shift.y)= "isShift()"` Shift + Y is pressed
+## Two way binding [(ngModel)]
+```TS
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { DemoComponent } from './demo/demo.component';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet, DemoComponent,FormsModule],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css'
+})
+export class AppComponent {
+
+
+title = 'a17';
+inputtext: string = "";
+
+
+
+onEvent(e:any) {
+ 
+console.log(e);
+console.log(e.target.value);
+
+}
+  
+}
+```
+
