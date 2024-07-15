@@ -85,20 +85,16 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-
-
 title = 'a17';
 inputtext: string = "";
-
-
-
-onEvent(e:any) {
- 
-console.log(e);
-console.log(e.target.value);
-
 }
-  
-}
+```
+
+HTML
+
+```html
+<input type="text" [(ngModel)] = "inputtext" />
+<br/>
+{{inputtext}}
 ```
 
