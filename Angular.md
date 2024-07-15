@@ -5,4 +5,4 @@
 
 [Property-binding](https://github.com/ravishashu/RaviLearning/wiki/Angular-Property-binding)
 
-Events[Angular Events](https://github.com/ravishashu/RaviLearning/wiki/Angular-Events)
+[Angular Events](https://github.com/ravishashu/RaviLearning/wiki/Angular-Events)
