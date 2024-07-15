@@ -68,3 +68,5 @@ console.log(e);
 console.log(e.target.value);
 }
 ```
+
+`(keydown.shift.y)= "isShift()"` Shift + Y is pressed
