@@ -6,3 +6,5 @@
 [Property-binding](https://github.com/ravishashu/RaviLearning/wiki/Angular-Property-binding)
 
 [Angular Events](https://github.com/ravishashu/RaviLearning/wiki/Angular-Events)
+
+[Angular-Directives](https://github.com/ravishashu/RaviLearning/wiki/Angular-Directives)
