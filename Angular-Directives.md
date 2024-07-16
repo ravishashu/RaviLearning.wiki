@@ -108,4 +108,20 @@ invalid
 </p>
 </div>
 ```
+Angular 17 @Switch
+``` HTML
+<label>Enter age : </label> <input type="text" (input)="checkAge()" [(ngModel)]="age"/>
 
+@switch (canVote) {
+    @case (true) {
+     <div>you can vote</div>
+    }
+    @case (false) {
+        <div>you can not vote</div>
+    }
+    @default() {
+        <div>check input</div>
+    }
+    
+}
+```
