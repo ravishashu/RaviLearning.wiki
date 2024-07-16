@@ -5,7 +5,7 @@ Ngif example
     <br/>
 <div *ngIf="showdiv" > Show this div</div>
 ```
-Angular 17
+**Angular 17**
 ```HTML
 <button (click)="showdiv = ! showdiv">Show</button>
     <br/>
