@@ -94,7 +94,7 @@ title = 'a17';
 }
 ```
 HTML
-'''html
+```html
 <label>Enter age : </label> <input type="text" (input)="checkAge()" [(ngModel)]="age"/>
 <div [ngSwitch]="canVote">
 <p *ngSwitchCase="true">
