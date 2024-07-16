@@ -77,3 +77,35 @@ HTML
 </ul>
 
 ```
+
+## ngSwitch
+```TS
+export class AppComponent {
+age: number =0 ;
+canVote: boolean = true;
+checkAge() {
+if(this.age< 18)
+  this.canVote = false ;
+else
+this.canVote = true;
+}
+title = 'a17';
+
+}
+```
+HTML
+'''html
+<label>Enter age : </label> <input type="text" (input)="checkAge()" [(ngModel)]="age"/>
+<div [ngSwitch]="canVote">
+<p *ngSwitchCase="true">
+    you can vote
+</p>
+<p *ngSwitchCase="false">
+    you can not vote
+</p>
+<p *ngSwitchDefault>
+invalid
+</p>
+</div>
+```
+
