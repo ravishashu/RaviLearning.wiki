@@ -70,6 +70,9 @@ HTML
 <ul>
     @for (item of employees(); track item.id) {
         <li>{{item.id}} : {{item.name}} : {{item.role}}</li>
+    } 
+@empty {
+        <div>Empty</div>
     }
 </ul>
 
