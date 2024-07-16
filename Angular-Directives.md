@@ -17,7 +17,7 @@ Ngif example
 }
 ```
 
-## ngIF
+## ngFor
 ```TS
 export class AppComponent {
 title = 'a17';
@@ -39,5 +39,38 @@ HTML
   </ul>
 </div>
 ```
+**Angular 17 @For**
+```TS
+interface employee
+{
+  id: number,
+  name: string,
+  role: string
+}
 
+export class AppComponent {
+title = 'a17';
 
+employees =signal<employee[]>
+  ([
+      {id:1, name : 'A', role: 'r1' },
+      {id:2, name : 'B', role: 'r2' },
+      {id:3, name : 'C', role: 'r3' },
+      {id:4, name : 'D', role: 'r4' },
+      {id:5, name : 'E', role: 'r5' },
+      {id:6, name : 'F', role: 'r6' },
+      {id:7, name : 'G', role: 'r7' },
+  ]);
+}
+```
+HTML
+
+```html
+
+<ul>
+    @for (item of employees(); track item.id) {
+        <li>{{item.id}} : {{item.name}} : {{item.role}}</li>
+    }
+</ul>
+
+```
