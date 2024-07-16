@@ -16,3 +16,28 @@ Angular 17
     <div>Dont show</div>
 }
 ```
+
+## ngIF
+```TS
+export class AppComponent {
+title = 'a17';
+
+Emp=[
+      {id:1, Name:'A'},
+      {id:2, Name:'B'},
+      {id:3, Name:'C'},
+      {id:4, Name:'D'},
+      {id:5, Name:'E'}
+    ]
+}
+```
+HTML
+``` HTML
+<div *ngFor="let item of Emp">
+  <ul>
+    <li>{{item.id}} : {{item.Name}}</li>
+  </ul>
+</div>
+```
+
+
