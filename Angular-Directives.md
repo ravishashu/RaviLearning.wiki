@@ -125,3 +125,53 @@ Angular 17 @Switch
     
 }
 ```
+
+## NgClass
+```css
+.lightMode{
+  background-color: #f5f5f5;
+  color: #000;
+}
+.darkMode{
+  background-color: #2b2b2b;
+  color: #fff;
+}
+```
+
+**Html**
+```html
+<button (click)="toggleMode()"> Toggle</button>
+<div class="someCss" [ngClass]="colorMode">
+<p>
+  This is a test paragragh 1
+</p>
+</div>
+<br/>
+<div class="someCss" [ngClass]="colorMode">
+<p>
+  This is a test paragragh 2
+</p>
+</div>
+```
+
+**TS**
+```TS
+export class AppComponent  {
+  name = 'Angular ' + VERSION.major;
+  
+  colorMode = 'lightMode';
+
+  toggleMode(){
+    if(this.colorMode === 'lightMode'){
+      this.colorMode = 'darkMode';
+    }else{
+      this.colorMode = 'lightMode';
+    }
+  }
+
+
+}
+```
+
+
+
