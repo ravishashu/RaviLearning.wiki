@@ -142,3 +142,54 @@ When I load the accounts page
 Then I can see account balance for each of my accounts
 
 ## Principles
+The Agile principles are a set of guiding concepts that support the Agile methodology for software development. These principles are part of the Agile Manifesto, which was created by a group of software developers in 2001. The Agile Manifesto consists of four values and twelve principles. Here are the twelve Agile principles:
+
+1. **Customer Satisfaction**:
+   - **Principle**: "Our highest priority is to satisfy the customer through early and continuous delivery of valuable software."
+   - **Explanation**: Delivering working software frequently, with a preference to the shorter timescale, ensures customers see progress and get their requirements met.
+
+2. **Welcome Change**:
+   - **Principle**: "Welcome changing requirements, even late in development. Agile processes harness change for the customer's competitive advantage."
+   - **Explanation**: Agile methodologies are flexible and accommodate changes even at later stages of development.
+
+3. **Frequent Delivery**:
+   - **Principle**: "Deliver working software frequently, from a couple of weeks to a couple of months, with a preference to the shorter timescale."
+   - **Explanation**: Regularly delivering small, incremental releases of the software keeps the team focused on delivering value and provides regular feedback opportunities.
+
+4. **Collaboration**:
+   - **Principle**: "Business people and developers must work together daily throughout the project."
+   - **Explanation**: Close collaboration between developers and business stakeholders ensures that the product meets business needs and can adapt to changing requirements.
+
+5. **Motivated Individuals**:
+   - **Principle**: "Build projects around motivated individuals. Give them the environment and support they need, and trust them to get the job done."
+   - **Explanation**: Teams perform best when they are self-organizing and trusted to do their work.
+
+6. **Face-to-Face Communication**:
+   - **Principle**: "The most efficient and effective method of conveying information to and within a development team is face-to-face conversation."
+   - **Explanation**: Direct communication minimizes misunderstandings and speeds up problem resolution.
+
+7. **Working Software**:
+   - **Principle**: "Working software is the primary measure of progress."
+   - **Explanation**: Actual working software is more important than detailed documentation or perfect planning.
+
+8. **Sustainable Development**:
+   - **Principle**: "Agile processes promote sustainable development. The sponsors, developers, and users should be able to maintain a constant pace indefinitely."
+   - **Explanation**: The team should be able to work at a steady, sustainable pace without burning out.
+
+9. **Technical Excellence**:
+   - **Principle**: "Continuous attention to technical excellence and good design enhances agility."
+   - **Explanation**: High-quality code and good design practices improve the flexibility and maintainability of the software.
+
+10. **Simplicity**:
+    - **Principle**: "Simplicity—the art of maximizing the amount of work not done—is essential."
+    - **Explanation**: Focus on what is necessary and avoid unnecessary work to deliver value quickly.
+
+11. **Self-Organizing Teams**:
+    - **Principle**: "The best architectures, requirements, and designs emerge from self-organizing teams."
+    - **Explanation**: Teams that organize themselves are more likely to produce innovative and effective solutions.
+
+12. **Regular Reflection**:
+    - **Principle**: "At regular intervals, the team reflects on how to become more effective, then tunes and adjusts its behavior accordingly."
+    - **Explanation**: Continuous improvement through regular retrospectives helps the team to adapt and improve their processes.
+
+These principles form the foundation of Agile methodologies such as Scrum, Kanban, and Extreme Programming (XP), guiding teams in delivering high-quality software efficiently and effectively while remaining adaptable to change.
