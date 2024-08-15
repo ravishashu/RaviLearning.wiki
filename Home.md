@@ -15,6 +15,11 @@ Welcome to Ravi Wiki
 
 [Interview](https://github.com/ravishashu/RaviLearning/wiki/Interview-Prep)
 
+clean architecture
+
+Domain Driven Design
+
+Event Source Pattern
 
 ***
 
