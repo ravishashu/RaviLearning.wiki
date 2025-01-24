@@ -75,7 +75,7 @@ When a class includes a property of another class, it is known as inheritance. I
 For example, a child includes the properties of its parents.
 
 
-```csharp
+
 
 public class ParentClass {
     public ParentClass() {
@@ -123,6 +123,7 @@ IEnumerable in C# is an interface that defines one method, GetEnumerator which r
 * IEnumerable interface is a generic interface which allows looping over generic or non-generic lists.
 * IEnumerable interface also works with linq query expression.
 * IEnumerable interface Returns an enumerator that iterates through the collection.
+```csharp
 
  /// <summary>
  /// IEnumerable when you dont know the input type list can be ArrayList of List
@@ -139,5 +140,6 @@ IEnumerable in C# is an interface that defines one method, GetEnumerator which r
      return result;
  }
 
+```
 ## Q. What is the difference between IEnumerable and IEnumerator in C#?
 ## Q. What is the difference between IEnumerable and IQueryable in C#? 
