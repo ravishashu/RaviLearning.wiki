@@ -1,3 +1,13 @@
+- [OOPS Basic principles](#oops-basic-principles)
+  * [Abstraction](#abstraction)
+  * [Encapsulation](#encapsulation)
+  * [Inheritance](#inheritance)
+  * [Polymorphism](#polymorphism)
+- [Collections](#collections)
+  * [Q. What is IEnumerable in C#?](#q-what-is-ienumerable-in-c--)
+  * [Q. What is the difference between IEnumerable and IEnumerator in C#?](#q-what-is-the-difference-between-ienumerable-and-ienumerator-in-c--)
+  * [Q. What is the difference between IEnumerable and IQueryable in C#?](#q-what-is-the-difference-between-ienumerable-and-iqueryable-in-c--)
+
 # OOPS Basic principles
 
 * **Abstraction** Modeling the relevant attributes and interactions of entities as classes to define an abstract representation of a system.
