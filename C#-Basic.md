@@ -31,7 +31,7 @@ Abstract information (necessary and common information) for the "Mobile Phone" o
 
 So, for a mobile phone object, you will have the abstract class as in the following,  
 
-'
+```csharp
 
 abstract class MobilePhone {
     public void Calling();
@@ -51,4 +51,4 @@ public class BlackBerry: MobilePhone {
     public void ReadAndSendEmails();
 }
 
-'
+```
