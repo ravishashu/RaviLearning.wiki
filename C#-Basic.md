@@ -75,7 +75,7 @@ When a class includes a property of another class, it is known as inheritance. I
 For example, a child includes the properties of its parents.
 
 
-
+```csharp
 
 public class ParentClass {
     public ParentClass() {
@@ -97,7 +97,7 @@ public class ChildClass: ParentClass {
 
 ```
 
-Polymorphism
+## Polymorphism
 Polymorphism means one name, many forms. One function behaves in different forms. In other words, "Many forms of a single object is called Polymorphism."
 
 Real-world Example of Polymorphism
