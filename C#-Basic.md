@@ -52,3 +52,19 @@ public class BlackBerry: MobilePhone {
 }
 
 ```
+
+## Encapsulation
+Wrapping up a data member and a method together into a single unit (in other words, class) is called Encapsulation. Encapsulation is like enclosing in a capsule. That is, enclosing the related operations and data related to an object into that object.
+
+Encapsulation is like your bag in which you can keep your pen, book, etcetera. It means this is the property of encapsulating members and functions.
+
+
+```csharp
+
+class Bag {
+    book;
+    pen;
+    ReadBook();
+}
+
+```
