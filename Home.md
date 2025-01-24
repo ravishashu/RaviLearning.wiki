@@ -15,6 +15,8 @@ Welcome to Ravi Wiki
 
 [Interview](https://github.com/ravishashu/RaviLearning/wiki/Interview-Prep)
 
+[c# Basic](https://github.com/ravishashu/RaviLearning/wiki/Object%E2%80%90Oriented-programming-(C%23))
+
 clean architecture
 
 [Domain Driven Design](https://github.com/ravishashu/RaviLearning/wiki/Domain%E2%80%90Driven-Design-(DDD))
