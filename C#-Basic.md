@@ -96,3 +96,20 @@ public class ChildClass: ParentClass {
 }
 
 ```
+
+Polymorphism
+Polymorphism means one name, many forms. One function behaves in different forms. In other words, "Many forms of a single object is called Polymorphism."
+
+Real-world Example of Polymorphism
+
+Example 1
+
+A teacher behaves with his students. 
+
+A teacher behaves with their seniors.
+
+Here the teacher is an object, but the attitude is different in different situations.
+
+Example 2
+
+A person behaves like a son in a house at the same time that the person behaves like an employee in an office.
