@@ -1,4 +1,4 @@
-**OOPS Basic principles**
+# OOPS Basic principles
 
 * **Abstraction** Modeling the relevant attributes and interactions of entities as classes to define an abstract representation of a system.
 
@@ -7,3 +7,16 @@
 * **Inheritance** Ability to create new abstractions based on existing abstractions.
 
 * **Polymorphism** Ability to implement inherited properties or methods in different ways across multiple abstractions.
+
+##Real-world Example of Abstraction
+
+Suppose you have an object Mobile Phone.
+
+Suppose you have three mobile phones as in the following:
+
+Nokia 1400 (Features: Calling, SMS)
+Nokia 2700 (Features: Calling, SMS, FM Radio, MP3, Camera)
+BlackBerry (Features: Calling, SMS, FM Radio, MP3, Camera, Video Recording, Reading E-mails)
+Abstract information (necessary and common information) for the "Mobile Phone" object is that it calls any number and can send an SMS.
+
+So, for a mobile phone object, you will have the abstract class as in the following,  
