@@ -113,7 +113,31 @@ Here the teacher is an object, but the attitude is different in different situat
 Example 2
 
 A person behaves like a son in a house at the same time that the person behaves like an employee in an office.
+# Collections
 
 ## Q. What is IEnumerable in C#?
+IEnumerable in C# is an interface that defines one method, GetEnumerator which returns an IEnumerator interface. This allows readonly access to a collection then a collection that implements IEnumerable can be used with a for-each statement.
+
+**Key Points**
+* IEnumerable interface contains the System.Collections.Generic namespace.
+* IEnumerable interface is a generic interface which allows looping over generic or non-generic lists.
+* IEnumerable interface also works with linq query expression.
+* IEnumerable interface Returns an enumerator that iterates through the collection.
+
+ /// <summary>
+ /// IEnumerable when you dont know the input type list can be ArrayList of List
+ /// </summary>
+ /// <param name="list"></param>
+ /// <returns></returns>
+ public string LoopingEnumerable(IEnumerable list)
+ {
+     var result = string.Empty;
+     foreach (var item in list)
+     {
+         result += item;
+     }
+     return result;
+ }
+
 ## Q. What is the difference between IEnumerable and IEnumerator in C#?
 ## Q. What is the difference between IEnumerable and IQueryable in C#? 
