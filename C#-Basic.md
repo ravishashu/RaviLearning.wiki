@@ -249,9 +249,9 @@ class Program
     }
 }
 </code></pre>
-<p>Collections are a powerful feature in C#, allowing you to manage data effectively and perform operations like sorting, filtering, and searching. Let me know if you'd like examples of more advanced usage!</p></body></html><!--EndFragment-->
-</body>
-</html>
+
+
+
 ## Q. What is IEnumerable in C#?
 IEnumerable in C# is an interface that defines one method, GetEnumerator which returns an IEnumerator interface. This allows readonly access to a collection then a collection that implements IEnumerable can be used with a for-each statement.
 
