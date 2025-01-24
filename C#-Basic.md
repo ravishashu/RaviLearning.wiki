@@ -30,3 +30,21 @@ BlackBerry (Features: Calling, SMS, FM Radio, MP3, Camera, Video Recording, Read
 Abstract information (necessary and common information) for the "Mobile Phone" object is that it calls any number and can send an SMS.
 
 So, for a mobile phone object, you will have the abstract class as in the following,  
+
+`abstract class MobilePhone {`
+    `public void Calling();`
+    `public void SendSMS();`
+`}`
+`public class Nokia1400: MobilePhone {}`
+`public class Nokia2700: MobilePhone {`
+    `public void FMRadio();`
+    `public void MP3();`
+    `public void Camera();`
+`}`
+`public class BlackBerry: MobilePhone {`
+    `public void FMRadio();`
+    `public void MP3();`
+    `public void Camera();`
+    `public void Recording();`
+    `public void ReadAndSendEmails();`
+`}`
