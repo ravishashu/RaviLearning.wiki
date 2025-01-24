@@ -113,3 +113,7 @@ Here the teacher is an object, but the attitude is different in different situat
 Example 2
 
 A person behaves like a son in a house at the same time that the person behaves like an employee in an office.
+
+## Q. What is IEnumerable in C#?
+## Q. What is the difference between IEnumerable and IEnumerator in C#?
+## Q. What is the difference between IEnumerable and IQueryable in C#? 
