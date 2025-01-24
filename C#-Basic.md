@@ -68,3 +68,31 @@ class Bag {
 }
 
 ```
+
+## Inheritance
+When a class includes a property of another class, it is known as inheritance. Inheritance is a process of object reusability.
+
+For example, a child includes the properties of its parents.
+
+
+```csharp
+
+public class ParentClass {
+    public ParentClass() {
+        Console.WriteLine("Parent Constructor.");
+    }
+    public void print() {
+        Console.WriteLine("I'm a Parent Class.");
+    }
+}
+public class ChildClass: ParentClass {
+    public ChildClass() {
+        Console.WriteLine("Child Constructor.");
+    }
+    public static void Main() {
+        ChildClass child = new ChildClass();
+        child.print();
+    }
+}
+
+```
