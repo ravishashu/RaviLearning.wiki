@@ -125,6 +125,133 @@ Example 2
 A person behaves like a son in a house at the same time that the person behaves like an employee in an office.
 # Collections
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Collections in C# are a way to group and manage multiple objects together. They are part of the <code inline="">System.Collections</code> and <code inline="">System.Collections.Generic</code> namespaces. Collections can be broadly categorized into <strong>non-generic collections</strong> and <strong>generic collections</strong>.</p>
+<h3>1. Non-Generic Collections</h3>
+<p>These collections store elements as objects and require type casting when retrieving elements. Examples include <code inline="">ArrayList</code>, <code inline="">Hashtable</code>, and <code inline="">Queue</code>.</p>
+<h4>Example of <code inline="">ArrayList</code>:</h4>
+<pre><code class="language-csharp">using System;
+using System.Collections;
+
+class Program
+{
+    static void Main()
+    {
+        ArrayList arrayList = new ArrayList();
+        arrayList.Add(10);         // Adding integers
+        arrayList.Add("Hello");    // Adding strings
+        arrayList.Add(3.14);       // Adding floats
+
+        foreach (var item in arrayList)
+        {
+            Console.WriteLine(item); // Output: 10, Hello, 3.14
+        }
+    }
+}
+</code></pre>
+<hr>
+<h3>2. Generic Collections</h3>
+<p>Generic collections are type-safe, meaning they store only one type of data, which reduces runtime errors. Examples include <code inline="">List&lt;T&gt;</code>, <code inline="">Dictionary&lt;TKey, TValue&gt;</code>, <code inline="">Queue&lt;T&gt;</code>, <code inline="">Stack&lt;T&gt;</code>, and <code inline="">HashSet&lt;T&gt;</code>.</p>
+<h4>Example of <code inline="">List&lt;T&gt;</code>:</h4>
+<pre><code class="language-csharp">using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List&lt;int&gt; numbers = new List&lt;int&gt;();
+        numbers.Add(10);
+        numbers.Add(20);
+        numbers.Add(30);
+
+        foreach (int number in numbers)
+        {
+            Console.WriteLine(number); // Output: 10, 20, 30
+        }
+    }
+}
+</code></pre>
+<hr>
+<h3>Common Collections in C#</h3>
+<p>Here’s an overview with examples:</p>
+
+Collection | Description | Example
+-- | -- | --
+List<T> | A dynamic array that grows automatically as elements are added. | List<int>
+Dictionary<TKey, TValue> | A collection of key-value pairs, useful for quick lookups. | Dictionary<int, string>
+HashSet<T> | A collection that stores unique elements only. | HashSet<string>
+Queue<T> | A First-In-First-Out (FIFO) collection. | Queue<string>
+Stack<T> | A Last-In-First-Out (LIFO) collection. | Stack<int>
+
+
+<hr>
+<h3>Example of <code inline="">Dictionary&lt;TKey, TValue&gt;</code>:</h3>
+<pre><code class="language-csharp">using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Dictionary&lt;int, string&gt; students = new Dictionary&lt;int, string&gt;();
+        students.Add(1, "John");
+        students.Add(2, "Alice");
+        students.Add(3, "Bob");
+
+        foreach (var student in students)
+        {
+            Console.WriteLine($"ID: {student.Key}, Name: {student.Value}");
+        }
+    }
+}
+</code></pre>
+<hr>
+<h3>Example of <code inline="">Queue&lt;T&gt;</code>:</h3>
+<pre><code class="language-csharp">using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Queue&lt;string&gt; queue = new Queue&lt;string&gt;();
+        queue.Enqueue("First");
+        queue.Enqueue("Second");
+        queue.Enqueue("Third");
+
+        while (queue.Count &gt; 0)
+        {
+            Console.WriteLine(queue.Dequeue()); // Output: First, Second, Third
+        }
+    }
+}
+</code></pre>
+<hr>
+<h3>Example of <code inline="">Stack&lt;T&gt;</code>:</h3>
+<pre><code class="language-csharp">using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Stack&lt;string&gt; stack = new Stack&lt;string&gt;();
+        stack.Push("First");
+        stack.Push("Second");
+        stack.Push("Third");
+
+        while (stack.Count &gt; 0)
+        {
+            Console.WriteLine(stack.Pop()); // Output: Third, Second, First
+        }
+    }
+}
+</code></pre>
+<p>Collections are a powerful feature in C#, allowing you to manage data effectively and perform operations like sorting, filtering, and searching. Let me know if you'd like examples of more advanced usage!</p></body></html><!--EndFragment-->
+</body>
+</html>
 ## Q. What is IEnumerable in C#?
 IEnumerable in C# is an interface that defines one method, GetEnumerator which returns an IEnumerator interface. This allows readonly access to a collection then a collection that implements IEnumerable can be used with a for-each statement.
 
