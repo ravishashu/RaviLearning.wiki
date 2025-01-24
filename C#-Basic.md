@@ -150,6 +150,43 @@ IEnumerable in C# is an interface that defines one method, GetEnumerator which r
      return result;
  }
 
+ [Fact]
+ public void LoopingEnumerableTest_whenpassedArrayListandList_success()
+ {
+     var list= new MyIEnumerable().LoopingEnumerable(listList);
+     var arr= new MyIEnumerable().LoopingEnumerable(arrayList);
+     Assert.Equal(list, arr);
+ }
 ```
 ## Q. What is the difference between IEnumerable and IEnumerator in C#?
+
+IEnumerable is an interface that defines one method GetEnumerator which returns an IEnumerator interface, this in turn allows readonly access to a collection. A collection that implements IEnumerable can be used with a foreach statement.
+
+```csharp
+
+  /// <summary>
+ /// IEnumerator is used by IEnumerable.
+ /// </summary>
+ /// <param name="list"></param>
+ /// <returns></returns>
+
+ public string LoopingEnumerator(IEnumerator list)
+ {
+     var result = string.Empty;
+     while (list.MoveNext())
+     {
+         result += list.Current;
+     }
+     return result;
+ }
+
+  [Fact]
+  public void LoopingEnumeratorTest_whenpassedArrayListandList_success()
+  {
+      var list = new MyIEnumerable().LoopingEnumerator(listList.AsEnumerable().GetEnumerator());
+      var arr = new MyIEnumerable().LoopingEnumerator(arrayList.GetEnumerator());
+      Assert.Equal(list, arr);
+  }
+```
+
 ## Q. What is the difference between IEnumerable and IQueryable in C#? 
