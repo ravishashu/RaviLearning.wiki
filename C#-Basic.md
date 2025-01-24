@@ -189,4 +189,6 @@ IEnumerable is an interface that defines one method GetEnumerator which returns 
   }
 ```
 
-## Q. What is the difference between IEnumerable and IQueryable in C#? 
+## Q. What is the difference between IEnumerable and IQueryable in CSharp? 
+
+![image](https://github.com/user-attachments/assets/e04a7ef5-ead5-4a0b-8e9d-3caebbf0cf09)
