@@ -116,3 +116,37 @@
           Assert.IsNotNull(intResult2);
       }
 ```
+
+
+##Order by
+```CSharp
+IList<Student> studentList = new List<Student>() { 
+    new Student() { StudentID = 1, StudentName = "John", Age = 18 } ,
+    new Student() { StudentID = 2, StudentName = "Steve",  Age = 15 } ,
+    new Student() { StudentID = 3, StudentName = "Bill",  Age = 25 } ,
+    new Student() { StudentID = 4, StudentName = "Ram" , Age = 20 } ,
+    new Student() { StudentID = 5, StudentName = "Ron" , Age = 19 } 
+};
+
+var orderByResult = from s in studentList
+                   orderby s.StudentName 
+                   select s;
+foreach (var student in studentList)
+{
+    Console.WriteLine(student.StudentName);
+}
+var orderByDescendingResult = from s in studentList
+                   orderby s.StudentName descending
+                   select s;
+foreach(var student in orderByDescendingResult)
+{
+    Console.WriteLine(student.StudentName);
+}
+
+var orderByDescendingResult1 = studentList.OrderBy(s=>s.Age);
+
+foreach(var student in orderByDescendingResult1)
+{
+    Console.WriteLine(student.StudentName);
+}
+```
