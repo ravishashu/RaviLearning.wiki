@@ -150,7 +150,7 @@ foreach(var student in orderByDescendingResult1)
     Console.WriteLine(student.StudentName);
 }
 ```
-
+## ThenBy
 The ThenBy and ThenByDescending extension methods are used for sorting on multiple fields.
 
 The OrderBy() method sorts the collection in ascending order based on specified field. Use ThenBy() method after OrderBy to sort the collection on another field in ascending order. 
