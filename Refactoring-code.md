@@ -1,4 +1,4 @@
-## Gilded Rose Kata
+# Gilded Rose Kata
 
 The **Gilded Rose Kata** is a popular refactoring exercise designed to improve and extend existing code without changing its behavior. The challenge involves a shop (Gilded Rose) that sells various items, and each item degrades in quality over time according to specific rules.
 
