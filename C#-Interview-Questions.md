@@ -46,6 +46,10 @@ Sure! Here are some common C# interview questions along with their answers:
 **10. What is LINQ in C#?**
    - **Answer**: LINQ (Language Integrated Query) is a set of methods and syntax in C# that provides querying capabilities to .NET languages with similar syntax to SQL. It can query arrays, enumerable classes, XML, databases, and more.
 
+** What is a structure?
+
+The struct (structure) is like a class in C# that is used to store data. However, unlike classes, a struct is a value type. Suppose we want to store the name and age of a person. We can create two variables: name and age and store value.
+
 ### Advanced Questions
 
 **11. What are the different types of assemblies in .NET?**
