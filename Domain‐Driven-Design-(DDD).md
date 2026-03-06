@@ -5,7 +5,7 @@ Domain-Driven Design (DDD) is a software design approach that focuses on underst
 3. **Infrastructure Layer**: Handles technical concerns like database access, messaging, etc.
 4. **UI Layer**: Provides user interaction.
 
-Absolutely — here’s a practical **Domain-Driven Design (DDD) example in C#** using a simple **Order Management** domain.
+##Example
 
 I’ll keep it focused on the main DDD building blocks:
 
