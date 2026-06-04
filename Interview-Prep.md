@@ -5,3 +5,4 @@
 [Angular-TypeScript](https://github.com/ravishashu/RaviLearning/wiki/Angular-TypeScript-interview-questions)
 
 [TypeScript](https://github.com/ravishashu/RaviLearning/wiki/TypeScript)
+[Azure](https://github.com/ravishashu/RaviLearning/wiki/SQL-Server-interview-questions)
